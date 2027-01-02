@@ -1,0 +1,37 @@
+// singleton
+// when we declare like literals, then singletons are not created, if we make it from constructor, then yes, singleton will always be created
+// object literals
+
+const mySym = Symbol("key1")
+
+const JsUser = {
+    name: "Rahul",
+    "full name": "Rahul Kumar",
+    [mySym]: "mykey1",
+    age: 18, 
+    location: "Jaipur",
+    email: "rahul@google.com",
+    isLoggedIn: false,
+    lastLoginDays: ["Monday", "Saturday"]
+}
+
+console.log(JsUser.email)
+console.log(JsUser["email"])
+console.log(JsUser["full name"])
+console.log(JsUser[mySym])
+
+JsUser.email = "rahul@chatgpt.com"
+// Object.freeze(JsUser)
+JsUser.email = "rahul@microsoft.com"
+console.log(JsUser);
+
+JsUser.greeting = function(){
+    console.log("Hello JS user");
+}
+JsUser.greetingTwo = function(){
+    console.log(`Hello JS user, ${this.name}`);
+}
+
+console.log(JsUser.greeting()); // function executed
+console.log(JsUser.greetingTwo());
+// console.log(JsUser.greeting); // function reference
